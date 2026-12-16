@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recibiendo el Año Nuevo en Familia — 26 de Diciembre</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Serif elegante) & Plus Jakarta Sans (Sans limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos finos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        forestDark: '#071E14',
+                        pineDeep: '#0D3322',
+                        crimsonFestive: '#B91C1C',
+                        crimsonBright: '#DC2626',
+                        goldLight: '#F3E5AB',
+                        goldPrimary: '#D4AF37',
+                        goldDark: '#997A15',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo navideño degradado en verde pino profundo con toques cálidos carmesí */
+        body {
+            background: radial-gradient(circle at 50% 0%, #144A32 0%, #092418 50%, #05140D 100%);
+            color: #F8F5EE;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Efecto carta festiva con borde rojo navideño y dorado */
+        .glass-card {
+            background: linear-gradient(155deg, rgba(16, 56, 38, 0.85) 0%, rgba(12, 36, 25, 0.92) 60%, rgba(65, 16, 22, 0.45) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(220, 38, 38, 0.45);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(243, 229, 171, 0.25);
+        }
+
+        /* Franja superior estilo carta festiva (rojo, verde y dorado) */
+        .letter-ribbon {
+            background: repeating-linear-gradient(
+                -45deg,
+                #B91C1C,
+                #B91C1C 12px,
+                #0D3322 12px,
+                #0D3322 24px,
+                #D4AF37 24px,
+                #D4AF37 28px
+            );
+        }
+
+        /* Texto con brillo metálico dorado */
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #FFF5CC 0%, #E5C158 50%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Botón principal rojo carmesí festivo con brillo dorado */
+        .btn-festive {
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+            color: #FFFDF7;
+            border: 1px solid rgba(243, 229, 171, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(185, 28, 28, 0.5);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-festive:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -5px rgba(220, 38, 38, 0.65);
+            filter: brightness(1.08);
+        }
+        .btn-festive:active {
+            transform: translateY(0);
+        }
+
+        /* Canvas de copos de nieve */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Separador ornamental */
+        .ornament-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.7), rgba(212, 175, 55, 0.7), transparent);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #071E14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(220, 38, 38, 0.45);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-crimsonBright selection:text-white relative">
+
+    <!-- Canvas animado de copos de nieve cayendo -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Contenedor Principal -->
+    <main class="relative z-10 max-w-xl mx-auto px-4 py-8 sm:py-12 flex flex-col items-center">
+        
+        <!-- Botón discreto superior para personalizar la invitación -->
+        <div class="w-full flex justify-end mb-4">
+            <button onclick="openEditModal()" class="text-xs text-goldLight/85 hover:text-white transition-colors flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-crimsonBright/40 bg-forestDark/70 hover:bg-crimsonFestive/30 backdrop-blur-sm cursor-pointer">
+                <i class="fa-solid fa-pen-to-square text-[11px] text-goldPrimary"></i>
+                <span>Editar detalles</span>
+            </button>
+        </div>
+
+        <!-- Tarjeta Principal de Invitación (Estilo Carta Festiva) -->
+        <article class="glass-card w-full rounded-3xl pt-8 pb-7 px-6 sm:px-10 text-center relative overflow-hidden">
+            
+            <!-- Borde superior tipo carta postal navideña -->
+            <div class="letter-ribbon absolute top-0 left-0 right-0 h-2.5 opacity-90"></div>
+
+            <!-- Esquinas ornamentales doradas -->
+            <div class="absolute top-5 left-3.5 w-7 h-7 border-t border-l border-goldPrimary/50 rounded-tl-xl pointer-events-none"></div>
+            <div class="absolute top-5 right-3.5 w-7 h-7 border-t border-r border-goldPrimary/50 rounded-tr-xl pointer-events-none"></div>
+            <div class="absolute bottom-3.5 left-3.5 w-7 h-7 border-b border-l border-goldPrimary/50 rounded-bl-xl pointer-events-none"></div>
+            <div class="absolute bottom-3.5 right-3.5 w-7 h-7 border-b border-r border-goldPrimary/50 rounded-br-xl pointer-events-none"></div>
+
+            <!-- Sello Postal / Emblema Festivo Superior -->
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-crimsonFestive/30 to-pineDeep border-2 border-dashed border-goldPrimary/60 mb-4 animate-float shadow-lg">
+                <i class="fa-solid fa-holly-berry text-2xl text-crimsonBright drop-shadow"></i>
+            </div>
+
+            <!-- Antetítulo -->
+            <p class="uppercase tracking-[0.25em] text-[11px] sm:text-xs font-semibold text-red-300 mb-2">
+                🎄 Edición Especial Familiar 🎄
+            </p>
+
+            <!-- Título Principal -->
+            <h1 id="display-title" class="font-serif text-4xl sm:text-5xl font-bold leading-tight gold-text-gradient mb-3">
+                ¡Recibimos el Año Nuevo en Familia!
+            </h1>
+
+            <!-- Separador -->
+            <div class="flex items-center justify-center gap-3 my-4">
+                <div class="ornament-line w-16 sm:w-24"></div>
+                <span class="text-crimsonBright text-sm">❄</span>
+                <span class="text-goldPrimary text-xs">✦</span>
+                <span class="text-crimsonBright text-sm">❄</span>
+                <div class="ornament-line w-16 sm:w-24"></div>
+            </div>
+
+            <!-- Mensaje Cálido de Bienvenida -->
+            <p id="display-message" class="text-sm sm:text-base text-emerald-50/90 font-light leading-relaxed max-w-md mx-auto mb-7">
+                Porque los mejores momentos del año son los que compartimos juntos, adelantamos el brindis para abrazarnos, agradecer lo vivido y dar la bienvenida al <span class="text-goldLight font-semibold">2027</span> rodeados del amor de nuestra manada.
+            </p>
+
+            <!-- SECCIÓN DE CUENTA REGRESIVA -->
+            <div class="mb-8 bg-forestDark/55 border border-goldPrimary/25 rounded-2xl p-4 sm:p-5 shadow-inner">
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-goldLight/90 mb-3 font-medium">
+                    Cuenta regresiva para el encuentro (VET)
+                </p>
+
+                <!-- Reloj en tiempo real -->
+                <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+                    <!-- Días -->
+                    <div class="bg-gradient-to-b from-pineDeep to-forestDark border border-crimsonBright/40 rounded-2xl py-3 px-1 sm:py-3.5 flex flex-col items-center justify-center shadow-md">
+                        <span id="cd-days" class="font-serif text-3xl sm:text-4xl font-bold text-goldLight tabular-nums">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-emerald-200/80 mt-1">Días</span>
+                    </div>
+                    <!-- Horas -->
+                    <div class="bg-gradient-to-b from-pineDeep to-forestDark border border-crimsonBright/40 rounded-2xl py-3 px-1 sm:py-3.5 flex flex-col items-center justify-center shadow-md">
+                        <span id="cd-hours" class="font-serif text-3xl sm:text-4xl font-bold text-goldLight tabular-nums">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-emerald-200/80 mt-1">Horas</span>
+                    </div>
+                    <!-- Minutos -->
+                    <div class="bg-gradient-to-b from-pineDeep to-forestDark border border-crimsonBright/40 rounded-2xl py-3 px-1 sm:py-3.5 flex flex-col items-center justify-center shadow-md">
+                        <span id="cd-minutes" class="font-serif text-3xl sm:text-4xl font-bold text-goldLight tabular-nums">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-emerald-200/80 mt-1">Min</span>
+                    </div>
+                    <!-- Segundos -->
+                    <div class="bg-gradient-to-b from-crimsonFestive/35 to-forestDark border border-goldPrimary/50 rounded-2xl py-3 px-1 sm:py-3.5 flex flex-col items-center justify-center shadow-md">
+                        <span id="cd-seconds" class="font-serif text-3xl sm:text-4xl font-bold text-goldPrimary tabular-nums">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-red-200 mt-1">Seg</span>
+                    </div>
+                </div>
+
+                <!-- Mensaje cuando llega el momento -->
+                <div id="countdown-finished" class="hidden bg-crimsonFestive/25 border border-goldPrimary/50 rounded-2xl p-4 mt-2">
+                    <p class="font-serif text-2xl text-goldLight font-semibold">¡Llegó el momento de brindar en familia! 🥂🎄✨</p>
+                </div>
+            </div>
+
+            <!-- TARJETAS DE DETALLES DEL EVENTO -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-8">
+                <!-- Fecha -->
+                <div class="bg-forestDark/50 border border-emerald-400/15 hover:border-crimsonBright/40 transition-colors rounded-2xl p-4 flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-xl bg-crimsonFestive/25 border border-crimsonBright/30 text-red-300 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-regular fa-calendar text-base"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-goldLight/80 font-medium">Fecha</p>
+                        <p class="text-sm sm:text-base font-medium text-white mt-0.5">Sábado, 26 de Diciembre</p>
+                        <p class="text-xs text-emerald-200/70">2026</p>
+                    </div>
+                </div>
+
+                <!-- Hora -->
+                <div class="bg-forestDark/50 border border-emerald-400/15 hover:border-crimsonBright/40 transition-colors rounded-2xl p-4 flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-xl bg-crimsonFestive/25 border border-crimsonBright/30 text-red-300 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-regular fa-clock text-base"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-goldLight/80 font-medium">Hora de encuentro</p>
+                        <p id="display-time" class="text-sm sm:text-base font-medium text-white mt-0.5">6:00 AM</p>
+                        <p class="text-xs text-emerald-200/70">¡Arrancamos tempranito!</p>
+                    </div>
+                </div>
+
+                <!-- Lugar -->
+                <div class="bg-forestDark/50 border border-emerald-400/15 hover:border-crimsonBright/40 transition-colors rounded-2xl p-4 flex items-start gap-3.5 sm:col-span-2">
+                    <div class="w-9 h-9 rounded-xl bg-crimsonFestive/25 border border-crimsonBright/30 text-red-300 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-location-dot text-base"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-[11px] uppercase tracking-wider text-goldLight/80 font-medium">Lugar</p>
+                        <p id="display-location" class="text-sm sm:text-base font-medium text-white mt-0.5">La Cueva de los Líderes de la Manada</p>
+                        <p id="display-address" class="text-xs text-emerald-200/80 mt-0.5">Guarenas</p>
+                    </div>
+                </div>
+
+                <!-- Nota / Qué traer / Dress code -->
+                <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 flex items-start gap-3.5 sm:col-span-2">
+                    <div class="w-9 h-9 rounded-xl bg-goldPrimary/15 text-goldPrimary flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-champagne-glasses text-base"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-goldLight/70 font-medium">Detalle Especial</p>
+                        <p id="display-note" class="text-xs sm:text-sm text-stone-200/90 mt-0.5 leading-relaxed">
+                            Vete cómodo y prepara esas poses para las fotos familiares. ¡Margara vamos por ti! 😎
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <!-- Botón Confirmar Asistencia por WhatsApp -->
+                <button onclick="confirmAttendance()" class="btn-festive w-full sm:w-auto flex-1 py-3.5 px-6 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg text-emerald-300"></i>
+                    <span>Confirmar asistencia por WhatsApp</span>
+                </button>
+
+                <!-- Botón Compartir / Copiar Invitación -->
+                <button onclick="shareInvitation()" class="w-full sm:w-auto py-3.5 px-5 rounded-2xl font-medium text-sm text-goldLight border border-goldPrimary/50 bg-forestDark/70 hover:bg-goldPrimary/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-share-nodes text-goldPrimary"></i>
+                    <span>Compartir invitación</span>
+                </button>
+            </div>
+
+            <!-- Firma cálida -->
+            <p id="display-host" class="font-serif italic text-lg text-goldLight/90 mt-7">
+                Con todo nuestro cariño, la Familia 🎄✨
+            </p>
+        </article>
+
+        <!-- Pie de página sutil -->
+        <footer class="mt-6 text-center text-[11px] text-emerald-200/60">
+            <p>26 de Diciembre de 2026 • Guarenas • Una jornada inolvidable en familia</p>
+        </footer>
+    </main>
+
+    <!-- MODAL PARA PERSONALIZAR LA INVITACIÓN -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-[#092418] border border-crimsonBright/50 rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                <h2 class="font-serif text-2xl font-semibold text-goldLight">Editar Detalles</h2>
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-crimsonFestive/40 text-stone-200 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-emerald-100/80 mb-4 leading-relaxed">
+                Personaliza los datos de la reunión. Al guardar, el enlace de la página se actualizará automáticamente para compartirlo por WhatsApp.
+            </p>
+
+            <form id="custom-form" onsubmit="saveCustomDetails(event)" class="space-y-3.5 text-left">
+                <div>
+                    <label class="block text-xs text-goldLight/90 mb-1">Título de la invitación</label>
+                    <input type="text" id="input-title" class="w-full bg-forestDark border border-emerald-500/30 focus:border-crimsonBright rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-goldLight/90 mb-1">Mensaje de bienvenida</label>
+                    <textarea id="input-message" rows="3" class="w-full bg-forestDark border border-emerald-500/30 focus:border-crimsonBright rounded-xl px-3.5 py-2 text-sm text-white outline-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-goldLight/90 mb-1">Hora (26 Dic 2026)</label>
+                        <input type="time" id="input-time" value="06:00" class="w-full bg-forestDark border border-emerald-500/30 focus:border-crimsonBright rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-goldLight/90 mb-1">WhatsApp Confirmación</label>
+                        <input type="tel" id="input-phone" class="w-full bg-forestDark border border-emerald-500/30 focus:border-crimsonBright rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" placeholder="Ej. 584121234567">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-goldLight/90 mb-1">Nombre del Lugar</label>
+                    <input type="text" id="input-location" class="w-full bg-forestDark border border-emerald-500/30 focus:border-crimsonBright rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-goldLight/90 mb-1">Ciudad / Referencia</label>
+                    <input type="text" id="input-address" class="w-full bg-forestDark border border-emerald-500/30 focus:border-crimsonBright rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-goldLight/90 mb-1">Detalle Especial</label>
+                    <input type="text" id="input-note" class="w-full bg-forestDark border border-emerald-500/30 focus:border-crimsonBright rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-goldLight/90 mb-1">Firma (Quién invita)</label>
+                    <input type="text" id="input-host" class="w-full bg-forestDark border border-emerald-500/30 focus:border-crimsonBright rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div class="pt-3 flex gap-2.5">
+                    <button type="submit" class="btn-festive flex-1 py-3 rounded-xl font-semibold text-sm cursor-pointer">
+                        Guardar Cambios
+                    </button>
+                    <button type="button" onclick="closeEditModal()" class="px-4 py-3 rounded-xl text-sm text-stone-200 bg-white/10 hover:bg-white/15 cursor-pointer">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) EN LUGAR DE ALERT() -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-3">
+        <div class="bg-[#0D3322] border border-crimsonBright text-goldLight px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-red-400"></i>
+            <span id="toast-msg">Mensaje copiado</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. ESTADO Y CONFIGURACIÓN DE LA INVITACIÓN
+        // ==========================================
+        const defaultData = {
+            title: "Recibiendo el Año Nuevo en Familia",
+            message: "Porque los mejores momentos del año son los que compartimos juntos, adelantamos el brindis para abrazarnos, agradecer lo vivido y dar la bienvenida al 2027 rodeados del amor de nuestra familia.",
+            time24: "06:00", // Hora de encuentro: 6:00 AM
+            location: "La Cueva de los Líderes de la Manada",
+            address: "Guarenas • Te esperamos con los brazos abiertos",
+            note: "Vete cómodo y prepara esas poses para las fotos familiares. ¡Margara vamos por ti! 😎",
+            host: "Con todo nuestro cariño, la Familia ✨",
+            phone: "" // Número opcional para WhatsApp (con código de país, sin +)
+        };
+
+        let eventData = { ...defaultData };
+
+        // Cargar parámetros desde la URL si alguien abrió un enlace personalizado
+        function loadFromURL() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.has('t')) eventData.title = params.get('t');
+                if (params.has('m')) eventData.message = params.get('m');
+                if (params.has('h')) eventData.time24 = params.get('h');
+                if (params.has('l')) eventData.location = params.get('l');
+                if (params.has('a')) eventData.address = params.get('a');
+                if (params.has('n')) eventData.note = params.get('n');
+                if (params.has('f')) eventData.host = params.get('f');
+                if (params.has('p')) eventData.phone = params.get('p');
+            } catch (e) {
+                console.warn("No se pudieron leer parámetros de URL:", e);
+            }
+        }
+
+        // Formatear hora 24h a 12h AM/PM legible
+        function formatTime12h(time24) {
+            if (!time24 || !time24.includes(':')) return "6:00 AM";
+            const [hourStr, minStr] = time24.split(':');
+            let hour = parseInt(hourStr, 10);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            hour = hour % 12;
+            hour = hour ? hour : 12;
+            return `${hour}:${minStr} ${ampm}`;
+        }
+
+        // Actualizar la interfaz con los datos actuales
+        function renderInvitation() {
+            document.getElementById('display-title').textContent = eventData.title;
+            document.getElementById('display-message').textContent = eventData.message;
+            document.getElementById('display-time').textContent = formatTime12h(eventData.time24);
+            document.getElementById('display-location').textContent = eventData.location;
+            document.getElementById('display-address').textContent = eventData.address;
+            document.getElementById('display-note').textContent = eventData.note;
+            document.getElementById('display-host').textContent = eventData.host;
+        }
+
+        // ==========================================
+        // 2. CUENTA REGRESIVA EN TIEMPO REAL (UTC-4 VENEZUELA)
+        // ==========================================
+        function updateCountdown() {
+            const [hoursStr, minutesStr] = (eventData.time24 || "06:00").split(':');
+            const hh = String(parseInt(hoursStr, 10) || 0).padStart(2, '0');
+            const mm = String(parseInt(minutesStr, 10) || 0).padStart(2, '0');
+
+            // Fecha objetivo fija en hora de Venezuela (UTC-4): Sábado 26 de Diciembre de 2026
+            const targetISO = `2026-12-26T${hh}:${mm}:00-04:00`;
+            const targetDate = new Date(targetISO).getTime();
+            const now = Date.now();
+            const distance = targetDate - now;
+
+            const gridEl = document.getElementById('countdown-grid');
+            const finishedEl = document.getElementById('countdown-finished');
+
+            if (distance <= 0) {
+                gridEl.classList.add('hidden');
+                finishedEl.classList.remove('hidden');
+                return;
+            } else {
+                gridEl.classList.remove('hidden');
+                finishedEl.classList.add('hidden');
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hrs = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hrs).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(secs).padStart(2, '0');
+        }
+
+        // ==========================================
+        // 3. MODAL DE PERSONALIZACIÓN Y URL SHAREABLE
+        // ==========================================
+        function openEditModal() {
+            document.getElementById('input-title').value = eventData.title;
+            document.getElementById('input-message').value = eventData.message;
+            document.getElementById('input-time').value = eventData.time24;
+            document.getElementById('input-location').value = eventData.location;
+            document.getElementById('input-address').value = eventData.address;
+            document.getElementById('input-note').value = eventData.note;
+            document.getElementById('input-host').value = eventData.host;
+            document.getElementById('input-phone').value = eventData.phone;
+
+            const modal = document.getElementById('edit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('edit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCustomDetails(e) {
+            e.preventDefault();
+            eventData.title = document.getElementById('input-title').value.trim() || defaultData.title;
+            eventData.message = document.getElementById('input-message').value.trim() || defaultData.message;
+            eventData.time24 = document.getElementById('input-time').value || "06:00";
+            eventData.location = document.getElementById('input-location').value.trim() || defaultData.location;
+            eventData.address = document.getElementById('input-address').value.trim() || defaultData.address;
+            eventData.note = document.getElementById('input-note').value.trim() || defaultData.note;
+            eventData.host = document.getElementById('input-host').value.trim() || defaultData.host;
+            eventData.phone = document.getElementById('input-phone').value.replace(/\D/g, '');
+
+            // Guardar en parámetros de URL sin recargar la página
+            try {
+                const params = new URLSearchParams();
+                params.set('t', eventData.title);
+                params.set('m', eventData.message);
+                params.set('h', eventData.time24);
+                params.set('l', eventData.location);
+                params.set('a', eventData.address);
+                params.set('n', eventData.note);
+                params.set('f', eventData.host);
+                if (eventData.phone) params.set('p', eventData.phone);
+
+                const newUrl = `${window.location.pathname}?${params.toString()}`;
+                window.history.replaceState({}, '', newUrl);
+            } catch (err) {
+                console.warn("No se pudo actualizar la URL:", err);
+            }
+
+            renderInvitation();
+            updateCountdown();
+            closeEditModal();
+            showToast("¡Invitación actualizada! Lista para compartir 🎄");
+        }
+
+        // ==========================================
+        // 4. ACCIONES DE WHATSAPP Y COMPARTIR
+        // ==========================================
+        function confirmAttendance() {
+            const formattedTime = formatTime12h(eventData.time24);
+            const text = `¡Hola! 🎄🥂 Confirmo mi asistencia para *${eventData.title}* el sábado *26 de diciembre* a las *${formattedTime}* en *${eventData.location}* (${eventData.address}). ¡Listo para las fotos familiares! 📸✨`;
+            const encodedText = encodeURIComponent(text);
+            
+            const waUrl = eventData.phone 
+                ? `https://wa.me/${eventData.phone}?text=${encodedText}`
+                : `https://api.whatsapp.com/send?text=${encodedText}`;
+            
+            window.open(waUrl, '_blank');
+        }
+
+        function shareInvitation() {
+            const formattedTime = formatTime12h(eventData.time24);
+            const shareMessage = `🎄 *${eventData.title}* 🎄\n📅 Sábado 26 de Diciembre, 2026\n⏰ ${formattedTime}\n📍 ${eventData.location} (${eventData.address})\n📸 ${eventData.note}\n\nMira la cuenta regresiva y confirma tu asistencia aquí:\n${window.location.href}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: eventData.title,
+                    text: shareMessage,
+                    url: window.location.href
+                }).catch(() => {
+                    copyToClipboard(shareMessage);
+                });
+            } else {
+                copyToClipboard(shareMessage);
+            }
+        }
+
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("¡Invitación y enlace copiados al portapapeles!");
+            } catch (err) {
+                showToast("No se pudo copiar automáticamente.");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 3200);
+        }
+
+        // ==========================================
+        // 5. ANIMACIÓN SUAVE DE COPOS DE NIEVE CAYENDO
+        // ==========================================
+        function initSnowfall() {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let snowflakes = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const flakeCount = Math.min(75, Math.floor(window.innerWidth / 10));
+            for (let i = 0; i < flakeCount; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 3 + 1.2,
+                    speedY: Math.random() * 0.9 + 0.35,
+                    driftAmplitude: Math.random() * 0.6 + 0.2,
+                    driftPhase: Math.random() * Math.PI * 2,
+                    alpha: Math.random() * 0.55 + 0.25
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                snowflakes.forEach(flake => {
+                    flake.y += flake.speedY;
+                    flake.driftPhase += 0.015;
+                    flake.x += Math.sin(flake.driftPhase) * flake.driftAmplitude;
+
+                    // Reaparecer arriba al salir por abajo
+                    if (flake.y > canvas.height + 6) {
+                        flake.y = -6;
+                        flake.x = Math.random() * canvas.width;
+                    }
+                    if (flake.x > canvas.width + 6) flake.x = -6;
+                    if (flake.x < -6) flake.x = canvas.width + 6;
+
+                    // Dibujar copo de nieve suave con brillo sutil
+                    ctx.beginPath();
+                    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${flake.alpha})`;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Inicializar todo al cargar la ventana
+        window.onload = function() {
+            loadFromURL();
+            renderInvitation();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            initSnowfall();
+        };
+    </script>
+</body>
+</html>
